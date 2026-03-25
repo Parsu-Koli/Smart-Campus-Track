@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36203.30 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCT-API", "SCT-API.csproj", "{5CB67F81-CF1E-4BE0-BE76-2B7A666939F8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCT-DAL", "..\SCT-DAL\SCT-DAL.csproj", "{950F3A9D-CF13-4590-B8B6-8B43DF484ABC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCT-BLL", "..\SCT-BLL\SCT-BLL.csproj", "{E2F14A2D-8506-47A8-B365-A4EE3252AF3E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5CB67F81-CF1E-4BE0-BE76-2B7A666939F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CB67F81-CF1E-4BE0-BE76-2B7A666939F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CB67F81-CF1E-4BE0-BE76-2B7A666939F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CB67F81-CF1E-4BE0-BE76-2B7A666939F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{950F3A9D-CF13-4590-B8B6-8B43DF484ABC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{950F3A9D-CF13-4590-B8B6-8B43DF484ABC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{950F3A9D-CF13-4590-B8B6-8B43DF484ABC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{950F3A9D-CF13-4590-B8B6-8B43DF484ABC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E2F14A2D-8506-47A8-B365-A4EE3252AF3E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E2F14A2D-8506-47A8-B365-A4EE3252AF3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E2F14A2D-8506-47A8-B365-A4EE3252AF3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E2F14A2D-8506-47A8-B365-A4EE3252AF3E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FB006975-5410-41E8-8D35-9C4D107A1C69}
+	EndGlobalSection
+EndGlobal
