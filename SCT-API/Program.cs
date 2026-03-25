@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using SCT_DAL.Data;
+
 namespace SCT_API
 {
     public class Program
@@ -14,7 +17,12 @@ namespace SCT_API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            // Add DB Context
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
             var app = builder.Build();
+
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
