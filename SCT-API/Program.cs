@@ -25,7 +25,13 @@ namespace SCT_API
 
            
             builder.Services.AddScoped<IHodRepository, HodRepository>();
+            builder.Services.AddScoped<ICourseRepository, CourseRepository>();
+            builder.Services.AddScoped<IClassRepository, ClassRepository>();
+
+
             builder.Services.AddScoped<IHodService, HodService>();
+            builder.Services.AddScoped<ICourseService, CourseService>();
+            builder.Services.AddScoped<IClassService, ClassService>();
 
             var app = builder.Build();
 
@@ -33,7 +39,11 @@ namespace SCT_API
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
-                app.UseSwaggerUI();
+                //  This hides schema section
+                app.UseSwaggerUI(options =>
+                {
+                    options.DefaultModelsExpandDepth(-1);  
+                });
             }
 
             app.UseHttpsRedirection();

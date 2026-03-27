@@ -5,14 +5,9 @@ using SCT_DAL.Repository.Interface;
 
 namespace SCT_DAL.Repository.Implementation
 {
-    public class HodRepository : IHodRepository
+    public class HodRepository(AppDbContext context) : IHodRepository
     {
-        private readonly AppDbContext _context;
-
-        public HodRepository(AppDbContext context)
-        {
-            _context = context;
-        }
+        private readonly AppDbContext _context = context;
 
         public async Task<IEnumerable<Hod>> GetAllAsync()
         {

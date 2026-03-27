@@ -1,4 +1,4 @@
-﻿using SCT_BLL.DTOs;
+﻿using SCT_BLL.DTOs.HOD;
 
 namespace SCT_BLL.Interfaces
 {
