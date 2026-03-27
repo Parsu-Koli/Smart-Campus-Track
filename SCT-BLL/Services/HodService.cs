@@ -1,4 +1,4 @@
-﻿using SCT_BLL.DTOs;
+﻿using SCT_BLL.DTOs.HOD;
 using SCT_BLL.Interfaces;
 using SCT_DAL.Models;
 using SCT_DAL.Repository.Interface;

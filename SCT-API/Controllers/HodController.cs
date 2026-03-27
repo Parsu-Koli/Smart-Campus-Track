@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SCT_BLL.DTOs;
+using SCT_BLL.DTOs.HOD;
 using SCT_BLL.Interfaces;
 
 
