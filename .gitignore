@@ -11,6 +11,9 @@
 *.sln.docstates
 *.env
 
+# Ignore development settings
+appsettings.Development.json
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
