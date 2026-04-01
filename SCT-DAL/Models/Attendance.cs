@@ -17,6 +17,10 @@ namespace SCT_DAL.Models
         public Class Class { get; set; } = null!;
 
         [Required]
+        public int ScheduleId { get; set; }
+        public Schedule? Schedule { get; set; }
+
+        [Required]
         public int SubjectId { get; set; }
         public Subject Subject { get; set; } = null!;
 

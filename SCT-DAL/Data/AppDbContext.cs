@@ -31,6 +31,17 @@ namespace SCT_DAL.Data
                 .HasForeignKey(c => c.HodId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            //-----------------------------
+            // HOD → Teacher (One-to-Many)
+            //-----------------------------
+            modelBuilder.Entity<Teacher>()
+                .HasOne(t => t.Hod)
+                .WithMany()                   
+                .HasForeignKey("HodId")    
+                .OnDelete(DeleteBehavior.Restrict);
+
+             
+
             // ----------------------------
             // Course → Class (One-to-Many)
             // ----------------------------
@@ -163,6 +174,25 @@ namespace SCT_DAL.Data
                 .WithMany(c => c.TeacherAttendances)
                 .HasForeignKey(t => t.ClassId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // TeacherAttendance -> Schedule
+            modelBuilder.Entity<TeacherAttendance>()
+                .HasOne(ta => ta.Schedule)
+                .WithMany()
+                .HasForeignKey(ta => ta.ScheduleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // StudentAttendance -> Schedule (if you want to track periods)
+            modelBuilder.Entity<Attendance>()
+                .HasOne(a => a.Subject)
+                .WithMany(s => s.Attendances)
+                .HasForeignKey(a => a.SubjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Optional: Add composite unique for Schedule (Class + Day + Period)
+            modelBuilder.Entity<Schedule>()
+                .HasIndex(s => new { s.ClassId, s.Day, s.Period })
+                .IsUnique();
         }
     }
 }

@@ -8,10 +8,10 @@ namespace SCT_DAL.Models
         [Key]
         public int Id { get; set; }
 
-        [Required, StringLength(20)]
+        [Required]
         public string Day { get; set; } = null!;
 
-        [Required, StringLength(5)]
+        [Required]
         public string Period { get; set; } = null!;
 
         [Required]
