@@ -15,6 +15,10 @@ namespace SCT_DAL.Models
         public int ClassId { get; set; }
         public Class Class { get; set; } = null!;
 
+        [Required]
+        public int ScheduleId { get; set; }
+        public Schedule Schedule { get; set; } = null!;
+
         [Required(ErrorMessage = "Date is required")]
         [DataType(DataType.Date)]
         public DateTime Date { get; set; }

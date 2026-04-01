@@ -11,17 +11,47 @@ namespace SCT_DAL.Repository.Implementation
 
         public IEnumerable<Class> GetAll()
         {
-            return [.. _context.Classes
-                .Include(d=>d.Department)
-                .Include(c=>c.Course)];
+            return _context.Classes
+                .Include(c => c.Department)
+                .Include(c => c.Course)
+                .Include(c => c.Students) // 🔥 Required for count
+                .Select(c => new Class
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    DepartmentId = c.DepartmentId,
+                    Department = c.Department,
+                    CourseId = c.CourseId,
+                    Course = c.Course,
+                    Semester = c.Semester,
+                    StudentsCount = c.Students != null ? c.Students.Count : 0, // ✅ Dynamic count
+                    CreatedAt = c.CreatedAt,
+                    IsActive = c.IsActive
+                })
+                .ToList();
         }
 
         public Class GetById(int id)
         {
             var result = _context.Classes
-                .Include(d => d.Department)
+                .Include(c => c.Department)
                 .Include(c => c.Course)
-                .FirstOrDefault(c => c.Id == id);
+                .Include(c => c.Students) // 🔥 Required
+                .Where(c => c.Id == id)
+                .Select(c => new Class
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    DepartmentId = c.DepartmentId,
+                    Department = c.Department,
+                    CourseId = c.CourseId,
+                    Course = c.Course,
+                    Semester = c.Semester,
+                    StudentsCount = c.Students != null ? c.Students.Count : 0,
+                    CreatedAt = c.CreatedAt,
+                    IsActive = c.IsActive
+                })
+                .FirstOrDefault();
 
             return result ?? throw new Exception("Class Not Found");
         }

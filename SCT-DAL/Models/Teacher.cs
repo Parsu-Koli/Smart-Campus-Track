@@ -39,6 +39,10 @@ namespace SCT_DAL.Models
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public bool IsActive { get; set; } = true;
 
+        [Required]
+        public int HodId { get; set; }
+        public Hod Hod { get; set; } = null!;
+
         // Navigation
         public ICollection<Class>? Classes { get; set; }
         public ICollection<Subject>? Subjects { get; set; }
